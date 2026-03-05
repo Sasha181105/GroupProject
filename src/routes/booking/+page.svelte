@@ -74,7 +74,7 @@
   </div>
 
   <div class="col-12 col-lg-5">
-    <div class="bg-dark text-white rounded-4 shadow-sm p-4">
+    <div class="summary-card rounded-4 shadow-sm p-4">
       <h2 class="h5 fw-semibold mb-3">Summary</h2>
 
       <div class="small text-white-50">Selected service</div>

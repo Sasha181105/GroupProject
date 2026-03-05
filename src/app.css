@@ -1,115 +1,209 @@
-:root {
-  --salon-primary: #93585E;   /* Earthy Wine */
-  --salon-secondary: #C09189; /* Dusty Rose */
-  --salon-accent: #A9CC8B;    /* Sage Green */
-  --salon-dark: #282922;      /* Deep Charcoal */
-  --salon-light: #F2CFCD;     /* Soft Blush */
+:root{
+  /* palette */
+  --blush: #F2CFCD;
+  --rose: #C09189;
+  --wine: #93585E;
+  --sage: #A9CC8B;
+  --olive: #494B39;
+  --charcoal: #282922;
 
-  /* Bootstrap theme variables */
-  --bs-primary: var(--salon-primary);
-  --bs-secondary: var(--salon-secondary);
-  --bs-success: var(--salon-accent);
-  --bs-dark: var(--salon-dark);
-  --bs-light: #faf7f6;
+  /* semantic */
+  --bg: #fbf7f7;
+  --surface: #ffffff;
+  --text: var(--charcoal);
+  --muted: rgba(40,41,34,0.70);
+
+  --ring: rgba(147,88,94,0.25);
+  --shadow: 0 12px 30px rgba(40,41,34,0.10);
+  --shadow-soft: 0 10px 24px rgba(40,41,34,0.08);
+  --radius: 18px;
 }
 
-body {
-  background: var(--bs-light);
-  color: var(--salon-dark);
+html, body {
+  height: 100%;
 }
 
-/* Navbar looks branded */
-.navbar {
-  background-color: var(--salon-primary) !important;
+body{
+  background:
+    radial-gradient(1200px 700px at 10% -10%, rgba(242,207,205,0.65), transparent 60%),
+    radial-gradient(900px 600px at 95% 10%, rgba(169,204,139,0.25), transparent 55%),
+    linear-gradient(180deg, #fff 0%, var(--bg) 40%, #fff 100%);
+  color: var(--text);
 }
 
-/* Make cards a bit more “salon” */
-.card {
-  border-radius: 16px;
+/* layout container feel */
+.page-wrap{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.card-img-top {
-  height: 180px;
-  object-fit: cover;
+main{
+  flex: 1;
 }
 
-/* Nice subtle hover */
-.card:hover {
+/* NAV */
+.navbar-salon{
+  background: rgba(255,255,255,0.70);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(40,41,34,0.08);
+}
+
+.brand-badge{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  letter-spacing:0.2px;
+}
+
+.brand-mark{
+  width:36px;
+  height:36px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--wine), var(--rose));
+  box-shadow: 0 10px 20px rgba(147,88,94,0.25);
+}
+
+/* cards */
+.card-salon{
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(40,41,34,0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-salon:hover{
   transform: translateY(-2px);
-  transition: 150ms ease;
+  transition: 180ms ease;
 }
 
-/* Optional: links */
-a {
-  color: var(--salon-primary);
-}
-a:hover {
-  color: var(--salon-secondary);
-}
-/* Salon button */
-.btn-salon {
-  background-color: #93585E;
-  border: none;
-  color: white;
-  border-radius: 12px;
-  padding: 10px 18px;
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-
-.btn-salon:hover {
-  background-color: #C09189;
-  color: white;
-  transform: translateY(-2px);
-}
-
-/* outline version */
-.btn-outline-salon {
-  border: 2px solid #93585E;
-  color: #93585E;
-  border-radius: 12px;
-  padding: 10px 18px;
-  transition: all 0.2s ease;
-}
-
-.btn-outline-salon:hover {
-  background-color: #93585E;
-  color: white;
-}
-.card {
-  border-radius: 16px;
-  border: none;
-  overflow: hidden;
-  transition: all 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-}
-
-.card-img-top {
-  height: 180px;
-  object-fit: cover;
-}
-body {
-  background-color: #b84722;
-}
-body {
-  background-color: #b84722;
-}
-
-.container {
-  background-color: transparent;
-}
+/* buttons */
 .btn-salon{
-  background:#9a5c5c;
-  color:white;
-  border:none;
-  padding:10px 18px;
-  border-radius:8px;
+  background: linear-gradient(135deg, var(--wine), var(--rose));
+  color:#fff;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 14px 28px rgba(147,88,94,0.22);
 }
 
 .btn-salon:hover{
-  background:#7e4747;
+  filter: brightness(1.03);
+  color:#fff;
+}
+
+.btn-outline-salon{
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(147,88,94,0.40);
+  color: var(--wine);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.btn-outline-salon:hover{
+  background: rgba(242,207,205,0.35);
+  color: var(--wine);
+}
+
+.btn-ghost{
+  background: transparent;
+  border: 1px solid rgba(40,41,34,0.10);
+  border-radius: 14px;
+  color: var(--text);
+}
+
+.btn-ghost:hover{
+  background: rgba(40,41,34,0.04);
+}
+
+/* badges */
+.badge-soft{
+  background: rgba(242,207,205,0.55);
+  border: 1px solid rgba(147,88,94,0.25);
+  color: var(--wine);
+}
+
+.badge-success-soft{
+  background: rgba(169,204,139,0.25);
+  border: 1px solid rgba(169,204,139,0.60);
+  color: var(--olive);
+}
+
+/* forms */
+.form-control, .form-select{
+  border-radius: 14px;
+  border: 1px solid rgba(40,41,34,0.14);
+}
+
+.form-control:focus, .form-select:focus{
+  box-shadow: 0 0 0 0.25rem var(--ring);
+  border-color: rgba(147,88,94,0.40);
+}
+
+/* footer */
+.footer-salon{
+  margin-top: 40px;
+  padding: 26px 0;
+  border-top: 1px solid rgba(40,41,34,0.08);
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(10px);
+}
+
+.footer-link{
+  color: var(--muted);
+  text-decoration: none;
+}
+.footer-link:hover{
+  color: var(--wine);
+  text-decoration: underline;
+}
+
+/* small icon */
+.i{
+  width: 18px;
+  height: 18px;
+  display:inline-block;
+  vertical-align: -3px;
+}
+.summary-card{
+  background: linear-gradient(135deg, #F2CFCD, #C09189);
+  color: #282922;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.summary-head{
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+}
+
+.summary-title{
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.summary-label{
+  font-size: 13px;
+  color: #444;
+}
+
+.summary-value{
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.summary-note{
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.summary-badge{
+  background: #93585E;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
 }
