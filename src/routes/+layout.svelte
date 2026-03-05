@@ -8,6 +8,8 @@
     { href: '/services', label: 'Services' },
     { href: '/booking', label: 'Booking' },
     { href: '/my', label: 'My bookings' },
+	{ href: '/about', label: 'About' },
+    { href: '/location', label: 'Location' },
     { href: '/admin', label: 'Admin' }
   ];
 </script>
