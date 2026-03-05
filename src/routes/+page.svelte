@@ -52,7 +52,7 @@
 
   <!-- Right panel -->
   <div class="col-12 col-lg-5">
-    <div class="p-4 text-white rounded-4 shadow-sm h-100" style="background: var(--salon-primary);">
+    <div class="qa-card p-4 rounded-4 shadow-sm h-100">
       <h2 class="h4 fw-semibold mb-3">Quick actions</h2>
 
       <div class="bg-white rounded-4 p-3 text-dark">

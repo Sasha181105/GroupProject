@@ -205,5 +205,184 @@ main{
   color: white;
   padding: 4px 10px;
   border-radius: 20px;
+  font-size: 12px;}
+/* ===== QUICK ACTIONS (clean premium) ===== */
+.quick-actions{
+  position: relative;
+  background: rgba(255,255,255,0.78);
+  border: 1px solid rgba(40,41,34,0.08);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.quick-actions::before{
+  content:"";
+  position:absolute;
+  inset: 0;
+  background:
+    radial-gradient(700px 240px at 15% 0%, rgba(242,207,205,0.35), transparent 60%),
+    radial-gradient(700px 260px at 95% 15%, rgba(169,204,139,0.18), transparent 55%);
+  pointer-events:none;
+}
+
+.quick-actions::after{
+  content:"";
+  position:absolute;
+  left: 18px;
+  right: 18px;
+  top: 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--wine), var(--rose));
+  opacity: 0.85;
+  pointer-events:none;
+}
+
+.quick-actions,
+.quick-actions *{
+  color: var(--charcoal);
+}
+
+.quick-actions h2,
+.quick-actions .h4,
+.quick-actions .h5{
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* внутренний белый блок */
+.quick-actions .qa-inner{
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(40,41,34,0.08);
+  border-radius: 16px;
+  box-shadow: 0 10px 22px rgba(40,41,34,0.06);
+  position: relative; /* чтобы был над фоном */
+}
+
+/* кнопки внутри */
+.quick-actions .btn{
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-weight: 600;
+}
+
+.quick-actions .btn-salon{
+  background: linear-gradient(135deg, var(--wine), var(--rose));
+  border: none;
+  color: #fff;
+}
+
+.quick-actions .btn-outline-salon{
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(147,88,94,0.30);
+  color: var(--wine);
+}
+
+.quick-actions .btn-outline-salon:hover{
+  background: rgba(242,207,205,0.25);
+}
+
+.quick-actions .opacity-75{
+  opacity: 1 !important;
+  color: rgba(40,41,34,0.55) !important;
+}
+/* ===== SUMMARY (fix: content always visible) ===== */
+.summary-card{
+  position: relative;
+  overflow: hidden;
+
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(40,41,34,0.10);
+  border-radius: 18px;
+  padding: 18px;
+
+  box-shadow: 0 12px 28px rgba(40,41,34,0.10);
+}
+
+/* фон-подсветка ВСЕГДА позади */
+.summary-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index: 0;
+  background:
+    radial-gradient(520px 220px at 15% 0%, rgba(242,207,205,0.30), transparent 62%),
+    radial-gradient(520px 240px at 95% 12%, rgba(169,204,139,0.18), transparent 60%);
+  pointer-events:none;
+}
+
+/* акцентная линия тоже позади контента */
+.summary-card::after{
+  content:"";
+  position:absolute;
+  left: 18px;
+  right: 18px;
+  top: 14px;
+  height: 4px;
+  border-radius: 999px;
+  z-index: 0;
+  background: linear-gradient(90deg, var(--wine), var(--rose));
+  opacity: 0.8;
+  pointer-events:none;
+}
+
+/* ВСЁ содержимое — поверх */
+.summary-card *{
+  position: relative;
+  z-index: 1;
+}
+
+/* текст */
+.summary-head{
+  margin-top: 8px;
+  border-bottom: 1px solid rgba(40,41,34,0.10);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+}
+
+.summary-title{
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--charcoal);
+}
+
+.summary-badge{
+  background: rgba(147,88,94,0.12);
+  border: 1px solid rgba(147,88,94,0.22);
+  color: var(--wine);
+  padding: 5px 10px;
+  border-radius: 999px;
   font-size: 12px;
+  font-weight: 700;
+}
+
+.summary-label{
+  font-size: 12px;
+  color: rgba(40,41,34,0.62);
+  margin-bottom: 4px;
+}
+
+.summary-value{
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 12px;
+}
+
+.summary-note{
+  font-size: 13px;
+  color: rgba(40,41,34,0.62);
+  margin-top: 10px;
+}
+
+/* если где-то остались bootstrap muted/white — выравниваем */
+.summary-card .text-muted,
+.summary-card .text-white-50,
+.summary-card .text-white{
+  color: rgba(40,41,34,0.62) !important;
 }
