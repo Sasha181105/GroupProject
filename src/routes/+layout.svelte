@@ -1,6 +1,8 @@
 <script>
   import 'bootstrap/dist/css/bootstrap.min.css';
-	import '../app.css';
+  import '../app.css';
+  import { goto } from '$app/navigation';
+
   const nav = [
     { href: '/', label: 'Home' },
     { href: '/services', label: 'Services' },
@@ -30,7 +32,13 @@
       <ul class="navbar-nav ms-auto">
         {#each nav as item}
           <li class="nav-item">
-            <a class="nav-link" href={item.href}>{item.label}</a>
+            <a
+              class="nav-link"
+              href={item.href}
+              on:click|preventDefault={() => goto(item.href)}
+            >
+              {item.label}
+            </a>
           </li>
         {/each}
       </ul>

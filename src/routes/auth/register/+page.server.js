@@ -1,7 +1,7 @@
 import { fail, redirect } from "@sveltejs/kit";
 import { db } from "$lib/server/db";
 import { users, sessions } from "$lib/server/db/schema";
-import { hashPassword } from "$lib/server/db/auth/password";
+import { hashPassword } from "$lib/server/auth/password";
 
 export const actions = {
   default: async ({ request, cookies }) => {

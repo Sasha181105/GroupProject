@@ -102,3 +102,14 @@ body {
 .container {
   background-color: transparent;
 }
+.btn-salon{
+  background:#9a5c5c;
+  color:white;
+  border:none;
+  padding:10px 18px;
+  border-radius:8px;
+}
+
+.btn-salon:hover{
+  background:#7e4747;
+}

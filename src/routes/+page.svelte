@@ -66,7 +66,7 @@
 
         {#if data?.user}
           <div class="small text-muted">Signed in as <b>{data.user.username}</b></div>
-          <a class="btn btn-link p-0 mt-1" href="auth/logout">Logout</a>
+          <a class="btn btn-link p-0 mt-1" href="/auth/logout">Logout</a>
         {:else}
           <div class="small text-muted">Admin features require login.</div>
           <a class="btn btn-link p-0 mt-1" href="/auth/login">Login</a>
