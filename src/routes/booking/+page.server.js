@@ -2,33 +2,42 @@ import { redirect, fail } from "@sveltejs/kit";
 import { db } from "$lib/server/db";
 import { appointments } from "$lib/server/db/schema";
 
+export async function load({ locals }) {
+  // запрет для гостя
+  if (!locals.user) {
+    throw redirect(302, "/auth/login");
+  }
+
+  return { user: locals.user };
+}
+
 export const actions = {
   default: async ({ request, locals }) => {
-    console.log("BOOKING ACTION HIT ✅");
-
+    // защита на POST тоже
     if (!locals.user) {
-      console.log("NO USER IN LOCALS ❌");
       throw redirect(302, "/auth/login");
     }
 
     const form = await request.formData();
-    console.log("FORM:", Object.fromEntries(form));
 
-    try {
-      await db.insert(appointments).values({
-        userId: locals.user.id,
-        serviceId: Number(form.get("serviceId")),
-        staffId: Number(form.get("staffId")),
-        date: String(form.get("date")),
-        time: String(form.get("time")),
-        status: "pending"
-      });
+    const serviceId = Number(form.get("serviceId"));
+    const staffId = Number(form.get("staffId"));
+    const date = String(form.get("date") || "");
+    const time = String(form.get("time") || "");
 
-      console.log("INSERT OK ✅");
-    } catch (e) {
-      console.log("INSERT ERROR ❌", e);
-      return fail(500, { message: "Insert failed" });
+    // минимальная валидация
+    if (!serviceId || !staffId || !date || !time) {
+      return fail(400, { message: "Please fill all fields." });
     }
+
+    await db.insert(appointments).values({
+      userId: locals.user.id,
+      serviceId,
+      staffId,
+      date,
+      time,
+      status: "pending"
+    });
 
     throw redirect(302, "/my");
   }

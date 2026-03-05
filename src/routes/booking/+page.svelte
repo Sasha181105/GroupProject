@@ -1,4 +1,6 @@
 <script>
+  export let data;
+
   const services = [
     { id: 1, name: "Haircut" },
     { id: 2, name: "Hair Coloring" },
@@ -74,24 +76,29 @@
   </div>
 
   <div class="col-12 col-lg-5">
-    <div class="summary-card rounded-4 shadow-sm p-4">
-      <h2 class="h5 fw-semibold mb-3">Summary</h2>
-
-      <div class="small text-white-50">Selected service</div>
-      <div class="fw-semibold mb-3">
-        {services.find(s => s.id === Number(serviceId))?.name}
+    <div class="summary-card h-100">
+      <div class="summary-head">
+        <div class="summary-title">Summary</div>
+        <div class="summary-badge">Preview</div>
       </div>
 
-      <div class="small text-white-50">Staff</div>
-      <div class="fw-semibold mb-3">
-        {staff.find(s => s.id === Number(staffId))?.name}
-      </div>
+      <div class="summary-body">
+        <div class="summary-label">Selected service</div>
+        <div class="summary-value">
+          {services.find(s => s.id === Number(serviceId))?.name}
+        </div>
 
-      <div class="small text-white-50">Date & time</div>
-      <div class="fw-semibold mb-3">{date || "—"} {time || ""}</div>
+        <div class="summary-label">Staff</div>
+        <div class="summary-value">
+          {staff.find(s => s.id === Number(staffId))?.name}
+        </div>
 
-      <div class="text-white-50 small mt-3">
-        After submit you will be redirected to "My bookings".
+        <div class="summary-label">Date & time</div>
+        <div class="summary-value">{date || "—"} {time || ""}</div>
+
+        <div class="summary-note">
+          After submit you will be redirected to "My bookings".
+        </div>
       </div>
     </div>
   </div>
