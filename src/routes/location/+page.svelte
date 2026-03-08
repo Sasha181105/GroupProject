@@ -1,19 +1,18 @@
 <script>
   const info = {
     name: "SalonBooking",
-    address: "123 Beauty Street, City, Country",
+    address: "TUD Tallaght, Blessington Rd, Tallaght, Dublin 24, D24 FKT9",
     phone: "+1 (000) 000-0000",
     email: "hello@salonbooking.com",
     hours: [
-      { day: "Mon–Fri", time: "09:00 – 19:00" },
-      { day: "Sat", time: "10:00 – 18:00" },
+      { day: "Mon–Fri", time: "08:00 – 19:00" },
+      { day: "Sat", time: "10:00 – 17:00" },
       { day: "Sun", time: "Closed" }
     ]
   };
 
-  // ✅ Вставь сюда ссылку на Google Maps Embed (iframe src)
   const mapEmbed =
-    "https://www.google.com/maps?q=New%20York&output=embed";
+    "https://www.google.com/maps?q=TUD+Tallaght,+Blessington+Rd,+Tallaght,+Dublin+24,+D24+FKT9&output=embed";
 </script>
 
 <div class="d-flex align-items-end justify-content-between flex-wrap gap-2 mb-3">
@@ -54,7 +53,7 @@
         {#each info.hours as h}
           <div class="d-flex justify-content-between py-1">
             <span class="fw-semibold">{h.day}</span>
-            <span class="text-muted">{h.time}</span>
+            <span class:text-danger={h.time === "Closed"} class="text-muted">{h.time}</span>
           </div>
         {/each}
       </div>
@@ -67,9 +66,10 @@
     <div class="card-salon p-4 mt-3">
       <h3 class="h6 fw-bold mb-2">How to get here</h3>
       <ul class="text-muted mb-0">
-        <li>Nearest metro/bus stop: <b>Central Station</b> (5 min walk)</li>
-        <li>Parking available nearby</li>
-        <li>Entrance: ground floor, glass door</li>
+        <li>Nearest bus stop: <b>Tallaght IT</b> (2 min walk)</li>
+        <li>Luas Red Line: <b>Tallaght stop</b> (10 min walk)</li>
+        <li>Parking available on campus</li>
+        <li>Entrance: main campus, ground floor</li>
       </ul>
     </div>
   </div>
