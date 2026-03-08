@@ -9,18 +9,21 @@
   ];
 
   const staff = [
-    { id: 1, name: "Anna" },
-    { id: 2, name: "Maria" },
-    { id: 3, name: "Kate" }
+    { id: 1, name: "Anna",  serviceIds: [1, 2] },   // Haircut, Hair Coloring
+    { id: 2, name: "Maria", serviceIds: [2] },        // Hair Coloring
+    { id: 3, name: "Kate",  serviceIds: [3] },        // Manicure
+    { id: 4, name: "Sophie", serviceIds: [4] }        // Massage
   ];
 
   let serviceId = services[0].id;
-  let staffId = staff[0].id;
-
   let date = "";
   let time = "";
   let name = "";
   let email = "";
+
+  // Filtered staff based on selected service
+  $: filteredStaff = staff.filter(m => m.serviceIds.includes(Number(serviceId)));
+  $: staffId = filteredStaff[0]?.id;
 </script>
 
 <div class="row g-4">
@@ -41,7 +44,7 @@
         <div class="col-12 col-md-6">
           <label class="form-label">Staff member</label>
           <select class="form-select" bind:value={staffId} name="staffId">
-            {#each staff as m}
+            {#each filteredStaff as m}
               <option value={m.id}>{m.name}</option>
             {/each}
           </select>
@@ -90,7 +93,7 @@
 
         <div class="summary-label">Staff</div>
         <div class="summary-value">
-          {staff.find(s => s.id === Number(staffId))?.name}
+          {filteredStaff.find(s => s.id === Number(staffId))?.name}
         </div>
 
         <div class="summary-label">Date & time</div>
