@@ -1,5 +1,10 @@
 <script>
   export let form;
+
+  function fillAndCopy(email, password) {
+    document.getElementById('email').value = email;
+    document.getElementById('password').value = password;
+  }
 </script>
 
 <div class="row justify-content-center">
@@ -27,9 +32,32 @@
         <a class="btn btn-outline-salon" href="/auth/register">Create account</a>
 
         <div class="small text-muted">
-          Demo: <b>admin@salon.com / admin123</b> · <b>user@salon.com / user1234</b>
+          Demo: 
+          <button type="button" class="btn-copy" on:click={() => fillAndCopy('admin@salon.com', 'admin123')}>
+            admin@salon.com / admin123
+          </button>
+          · 
+          <button type="button" class="btn-copy" on:click={() => fillAndCopy('user@salon.com', 'user1234')}>
+            user@salon.com / user1234
+          </button>
         </div>
       </form>
     </div>
   </div>
 </div>
+
+<style>
+  .btn-copy {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: #8B4A4A;
+    cursor: pointer;
+    text-decoration: underline dotted;
+  }
+  .btn-copy:hover {
+    color: #6d3535;
+  }
+</style>
