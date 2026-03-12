@@ -1,43 +1,76 @@
 import { db } from "$lib/server/db";
 import { appointments, services } from "$lib/server/db/schema";
-import { eq, sql } from "drizzle-orm";
-
-const effectivePrice = sql`
-  CASE
-    WHEN ${services.discount} > 0
-      AND (${services.discountStart} = '' OR ${appointments.date} >= ${services.discountStart})
-      AND (${services.discountEnd} = '' OR ${appointments.date} <= ${services.discountEnd})
-    THEN ROUND(${services.price} - (${services.price} * ${services.discount} / 100.0), 2)
-    ELSE ${services.price}
-  END
-`;
+import { eq } from "drizzle-orm";
+import { getAllLoyaltyDiscounts } from "$lib/server/loyalty-store";
+import { getEffectivePrice } from "$lib/server/pricing";
 
 export async function load() {
-  const total = await db
+  const rows = await db
     .select({
-      revenue: sql`COALESCE(SUM(${effectivePrice}), 0)`.mapWith(Number),
-      count: sql`COUNT(*)`.mapWith(Number)
+      id: appointments.id,
+      userId: appointments.userId,
+      date: appointments.date,
+      status: appointments.status,
+      serviceName: services.name,
+      price: services.price,
+      discount: services.discount,
+      discountStart: services.discountStart,
+      discountEnd: services.discountEnd
     })
     .from(appointments)
     .leftJoin(services, eq(services.id, appointments.serviceId))
     .where(eq(appointments.status, "approved"));
 
-  const topServices = await db
-    .select({
-      name: services.name,
-      count: sql`COUNT(*)`.mapWith(Number),
-      revenue: sql`COALESCE(SUM(${effectivePrice}), 0)`.mapWith(Number)
-    })
-    .from(appointments)
-    .leftJoin(services, eq(services.id, appointments.serviceId))
-    .where(eq(appointments.status, "approved"))
-    .groupBy(services.name)
-    .orderBy(sql`COUNT(*) DESC`)
-    .limit(6);
+  const loyaltyItems = await getAllLoyaltyDiscounts();
+  const loyaltyMap = new Map(loyaltyItems.map((x) => [x.userId, x.discount]));
+
+  const enriched = rows.map((row) => {
+    const loyaltyDiscount = loyaltyMap.get(row.userId) ?? 0;
+
+    const service = {
+      price: row.price ?? 0,
+      discount: row.discount ?? 0,
+      discountStart: row.discountStart ?? "",
+      discountEnd: row.discountEnd ?? ""
+    };
+
+    const finalPrice = getEffectivePrice(service, loyaltyDiscount, row.date);
+
+    return {
+      ...row,
+      finalPrice
+    };
+  });
+
+  const revenue = Number(
+    enriched.reduce((sum, row) => sum + row.finalPrice, 0).toFixed(2)
+  );
+
+  const serviceMap = new Map();
+
+  for (const row of enriched) {
+    const key = row.serviceName || "Unknown service";
+
+    if (!serviceMap.has(key)) {
+      serviceMap.set(key, {
+        name: key,
+        count: 0,
+        revenue: 0
+      });
+    }
+
+    const item = serviceMap.get(key);
+    item.count += 1;
+    item.revenue = Number((item.revenue + row.finalPrice).toFixed(2));
+  }
+
+  const topServices = Array.from(serviceMap.values())
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
 
   return {
-    revenue: total[0]?.revenue ?? 0,
-    approvedCount: total[0]?.count ?? 0,
+    revenue,
+    approvedCount: enriched.length,
     topServices
   };
 }
