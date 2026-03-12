@@ -15,6 +15,13 @@
       "when": 1772731797032,
       "tag": "0001_slim_johnny_storm",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1773352442655,
+      "tag": "0002_real_forge",
+      "breakpoints": true
     }
   ]
 }

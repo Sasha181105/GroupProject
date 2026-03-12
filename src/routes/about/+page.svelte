@@ -75,8 +75,7 @@
 
     <div class="col-lg-5">
       <div class="card-salon p-4 h-100">
-        <h3 class="h6 fw-bold mb-3">What we’re best at</h3>
-
+        <h3 class="h6 fw-bold mb-3">What we're best at</h3>
         <div class="d-flex flex-wrap gap-2">
           <span class="badge badge-soft">Haircuts</span>
           <span class="badge badge-soft">Coloring</span>
@@ -91,93 +90,76 @@
   <h2 class="fw-bold mb-3">Our masters</h2>
 
   <div class="row g-4 mb-5">
-
     {#each team as m}
       <div class="col-md-6 col-lg-3">
+        <div class="card-salon text-center h-100 staff-card">
 
-        <div class="card-salon p-4 text-center h-100">
-
-          <div class="staff-avatar">
+          <div class="staff-photo">
             <img src={m.photo} alt={m.name} />
           </div>
 
-          <h5 class="mt-3 mb-0">{m.name}</h5>
-          <div class="text-muted small mb-2">{m.title}</div>
+          <div class="p-4 pt-3">
+            <h5 class="mb-0">{m.name}</h5>
+            <div class="text-muted small mb-2">{m.title}</div>
 
-          <p class="small staff-bio">
-            {m.bio}
-          </p>
+            <p class="small staff-bio">{m.bio}</p>
 
-          <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
-            {#each m.tags as tag}
-              <span class="badge badge-soft">{tag}</span>
-            {/each}
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+              {#each m.tags as tag}
+                <span class="badge badge-soft">{tag}</span>
+              {/each}
+            </div>
+
+            <a href="/booking" class="btn btn-outline-salon btn-sm w-100">
+              Book appointment
+            </a>
           </div>
 
-          <a href="/booking" class="btn btn-outline-salon btn-sm w-100">
-            Book appointment
-          </a>
-
         </div>
-
       </div>
     {/each}
-
   </div>
 
   <h2 class="fw-bold mb-3">Client reviews</h2>
 
   <div class="row g-3">
-
     {#each reviews as r}
       <div class="col-lg-4">
-
         <div class="card-salon p-4 h-100">
-
           <div class="d-flex justify-content-between mb-2">
             <strong>{r.name}</strong>
-            <span style="color:var(--wine)">
-              {stars(r.rating)}
-            </span>
+            <span style="color:var(--wine)">{stars(r.rating)}</span>
           </div>
-
-          <p class="text-muted mb-0">
-            {r.text}
-          </p>
-
+          <p class="text-muted mb-0">{r.text}</p>
         </div>
-
       </div>
     {/each}
-
   </div>
 
 </div>
 
 <style>
+  .staff-card {
+    overflow: hidden;
+  }
 
-.staff-avatar{
-  width:140px;
-  height:140px;
-  margin:0 auto;
-  border-radius:50%;
-  overflow:hidden;
-  background:#fff;
-  border:3px solid rgba(147,88,94,0.2);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
+  .staff-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+  }
 
-.staff-avatar img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-}
+  .staff-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+  }
 
-.staff-bio{
-  min-height:60px;
-  color:rgba(40,41,34,0.75);
-}
-
+  .staff-bio {
+    min-height: 60px;
+    color: rgba(40, 41, 34, 0.75);
+  }
 </style>

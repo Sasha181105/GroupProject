@@ -17,6 +17,9 @@ export async function load() {
       serviceId: appointments.serviceId,
       serviceName: services.name,
       price: services.price,
+      discount: services.discount,
+      discountStart: services.discountStart,
+      discountEnd: services.discountEnd,
 
       staffId: appointments.staffId,
       staffName: staff.name

@@ -96,6 +96,23 @@
         </a>
       </div>
     </div>
+    <!-- PROMOTIONS -->
+<div class="col-12 col-md-4">
+  <div class="border rounded-4 p-3 h-100 admin-card">
+    <div class="fw-semibold mb-1">Promotions</div>
+    <div class="small text-muted mb-3">
+      Manage discounts, special offers and service price promotions.
+    </div>
+
+    <a class="btn btn-outline-primary w-100" href="/admin/promotions">
+      Manage promotions
+    </a>
+  </div>
+</div>
+
+    
+    
+
 
   </div>
 </div>

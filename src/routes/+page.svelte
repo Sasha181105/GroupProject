@@ -2,8 +2,20 @@
   export let data;
 </script>
 
-<div class="row g-4 align-items-stretch">
-  <!-- Hero -->
+<!-- HERO SECTION -->
+<div class="hero">
+  <img src="/images/hero.jpg" alt="Salon" class="hero-img" />
+  <div class="hero-overlay">
+    <h1 class="hero-title">Welcome to SalonBooking</h1>
+    <p class="hero-subtitle">Beauty • Booking • Admin</p>
+    <a href="/booking" class="hero-btn">Book appointment</a>
+  </div>
+  <div class="scroll-hint">↓ Scroll down</div>
+</div>
+
+<!-- EXISTING CONTENT -->
+<div class="row g-4 align-items-stretch mt-2">
+  <!-- Hero card -->
   <div class="col-12 col-lg-7">
     <div class="p-4 p-md-5 bg-white border rounded-4 shadow-sm h-100">
       <div class="d-flex align-items-center gap-2 mb-3">
@@ -74,8 +86,89 @@
       </div>
 
       <div class="mt-3 small opacity-75">
-        Tip: the project looks more “real” if admin is protected by authentication.
+        Tip: the project looks more "real" if admin is protected by authentication.
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100vh;
+    margin-left: calc(-50vw + 50%);
+    width: 100vw;
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.55));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 2rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    opacity: 0.85;
+    margin-bottom: 2rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .hero-btn {
+    background: #8B4A4A;
+    color: white;
+    border: none;
+    padding: 0.85rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .hero-btn:hover {
+    background: #6d3535;
+    transform: translateY(-2px);
+    color: white;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+</style>
