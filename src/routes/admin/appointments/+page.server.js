@@ -2,11 +2,14 @@ import { fail } from "@sveltejs/kit";
 import { db } from "$lib/server/db";
 import { appointments, users, services, staff } from "$lib/server/db/schema";
 import { desc, eq } from "drizzle-orm";
+import { getAllLoyaltyDiscounts } from "$lib/server/loyalty-store";
+import { getEffectiveDiscount, getEffectivePrice } from "$lib/server/pricing";
 
 export async function load() {
   const rows = await db
     .select({
       id: appointments.id,
+      userId: appointments.userId,
       date: appointments.date,
       time: appointments.time,
       status: appointments.status,
@@ -30,7 +33,31 @@ export async function load() {
     .leftJoin(staff, eq(staff.id, appointments.staffId))
     .orderBy(desc(appointments.id));
 
-  return { appointments: rows };
+  const loyaltyItems = await getAllLoyaltyDiscounts();
+  const loyaltyMap = new Map(loyaltyItems.map((x) => [x.userId, x.discount]));
+
+  const enriched = rows.map((row) => {
+    const loyaltyDiscount = loyaltyMap.get(row.userId) ?? 0;
+
+    const service = {
+      price: row.price ?? 0,
+      discount: row.discount ?? 0,
+      discountStart: row.discountStart ?? "",
+      discountEnd: row.discountEnd ?? ""
+    };
+
+    const effectiveDiscount = getEffectiveDiscount(service, loyaltyDiscount, row.date);
+    const finalPrice = getEffectivePrice(service, loyaltyDiscount, row.date);
+
+    return {
+      ...row,
+      loyaltyDiscount,
+      effectiveDiscount,
+      finalPrice
+    };
+  });
+
+  return { appointments: enriched };
 }
 
 export const actions = {

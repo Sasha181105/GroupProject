@@ -6,7 +6,9 @@ export const users = sqliteTable("users", {
   email: text("email").notNull().unique(),
   name: text("name").notNull(),
   passwordHash: text("password_hash").notNull(),
-  role: text("role").notNull().default("user")
+  role: text("role").notNull().default("user"),
+  loyaltyDiscount: integer("loyalty_discount").notNull().default(0),
+  loyaltyTier: text("loyalty_tier").notNull().default("Standard")
 });
 
 // SESSIONS
