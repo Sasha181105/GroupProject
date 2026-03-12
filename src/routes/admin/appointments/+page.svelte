@@ -6,6 +6,22 @@
     if (s === "cancelled") return "badge-soft";
     return "badge-soft";
   };
+
+  const isDiscountActive = (start, end, discount) => {
+    if (!discount || discount <= 0) return false;
+
+    const today = new Date().toISOString().split("T")[0];
+
+    if (start && today < start) return false;
+    if (end && today > end) return false;
+
+    return true;
+  };
+
+  const finalPrice = (price, discount) => {
+    if (!discount) return price;
+    return (price - (price * discount) / 100).toFixed(2);
+  };
 </script>
 
 <div class="bg-white border rounded-4 shadow-sm p-4">
@@ -43,7 +59,20 @@
 
             <td>
               <div class="fw-semibold">{a.serviceName || "—"}</div>
-              <div class="small text-muted">${a.price ?? "—"}</div>
+
+              {#if isDiscountActive(a.discountStart, a.discountEnd, a.discount)}
+                <div class="small">
+                  <span class="text-decoration-line-through text-muted me-2">
+                    ${a.price}
+                  </span>
+                  <span class="fw-semibold text-danger">
+                    ${finalPrice(a.price, a.discount)}
+                  </span>
+                  <span class="badge text-bg-danger ms-2">-{a.discount}%</span>
+                </div>
+              {:else}
+                <div class="small text-muted">${a.price ?? "—"}</div>
+              {/if}
             </td>
 
             <td class="fw-semibold">{a.staffName || "—"}</td>

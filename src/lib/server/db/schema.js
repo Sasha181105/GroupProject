@@ -6,14 +6,14 @@ export const users = sqliteTable("users", {
   email: text("email").notNull().unique(),
   name: text("name").notNull(),
   passwordHash: text("password_hash").notNull(),
-  role: text("role").notNull().default("user") // 'user' | 'admin'
+  role: text("role").notNull().default("user")
 });
 
-// SESSIONS (cookie -> sessionId)
+// SESSIONS
 export const sessions = sqliteTable("sessions", {
-  id: text("id").primaryKey(), // random string
+  id: text("id").primaryKey(),
   userId: integer("user_id").notNull(),
-  createdAt: integer("created_at").notNull() // unix ms
+  createdAt: integer("created_at").notNull()
 });
 
 // SERVICES
@@ -22,8 +22,11 @@ export const services = sqliteTable("services", {
   name: text("name").notNull(),
   durationMin: integer("duration_min").notNull(),
   price: integer("price").notNull(),
-  image: text("image").notNull().default(""), // '/images/haircut.jpg'
-  description: text("description").notNull().default("")
+  image: text("image").notNull().default(""),
+  description: text("description").notNull().default(""),
+  discount: integer("discount").notNull().default(0),
+  discountStart: text("discount_start").notNull().default(""),
+  discountEnd: text("discount_end").notNull().default("")
 });
 
 // STAFF
@@ -34,13 +37,13 @@ export const staff = sqliteTable("staff", {
   isActive: integer("is_active").notNull().default(1)
 });
 
-// AVAILABILITY (часы работы по дням недели)
+// AVAILABILITY
 export const availability = sqliteTable("availability", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   staffId: integer("staff_id").notNull(),
-  dayOfWeek: integer("day_of_week").notNull(), // 0=Sun ... 6=Sat
-  startTime: text("start_time").notNull(),     // '09:00'
-  endTime: text("end_time").notNull()          // '17:00'
+  dayOfWeek: integer("day_of_week").notNull(),
+  startTime: text("start_time").notNull(),
+  endTime: text("end_time").notNull()
 });
 
 // APPOINTMENTS
@@ -49,7 +52,7 @@ export const appointments = sqliteTable("appointments", {
   userId: integer("user_id").notNull(),
   serviceId: integer("service_id").notNull(),
   staffId: integer("staff_id").notNull(),
-  date: text("date").notNull(), // '2026-03-05'
-  time: text("time").notNull(), // '14:30'
-  status: text("status").notNull().default("pending") // pending/approved/cancelled
+  date: text("date").notNull(),
+  time: text("time").notNull(),
+  status: text("status").notNull().default("pending")
 });
