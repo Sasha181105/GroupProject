@@ -8,6 +8,7 @@
   const navBase = [
     { href: "/", label: "Home" },
     { href: "/services", label: "Services" },
+    { href: "/products", label: "Products" },
     { href: "/booking", label: "Booking" },
     { href: "/my", label: "My bookings" },
     { href: "/about", label: "About" },
