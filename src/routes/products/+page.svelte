@@ -35,24 +35,26 @@
   <div class="row g-4">
     {#each filteredProducts as product}
       <div class="col-12 col-md-6 col-lg-4">
-        <div class="product-card">
-          <div class="product-image-wrap">
-            <img class="product-img" src={product.image} alt={product.name} />
-          </div>
+        <a class="product-link" href={`/products/${product.slug}`}>
+          <div class="product-card">
+            <div class="product-image-wrap">
+              <img class="product-img" src={product.image} alt={product.name} />
+            </div>
 
-          <div class="product-body">
-            <div class="product-category">{product.category}</div>
-            <h2 class="product-name">{product.name}</h2>
-            <p class="product-description">{product.description}</p>
+            <div class="product-body">
+              <div class="product-category">{product.category}</div>
+              <h2 class="product-name">{product.name}</h2>
+              <p class="product-description">{product.description}</p>
 
-            <div class="product-footer">
-              <div class="product-price">${product.price}</div>
-              <button class="product-btn" type="button">
-                Add to bag
-              </button>
+              <div class="product-footer">
+                <div class="product-price">${product.price}</div>
+                <span class="product-btn">
+                  View product
+                </span>
+              </div>
             </div>
           </div>
-        </div>
+        </a>
       </div>
     {/each}
   </div>
@@ -105,6 +107,12 @@
     background: #b98080;
     color: white;
     border-color: #b98080;
+  }
+
+  .product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
   }
 
   .product-card {
@@ -185,7 +193,7 @@
     white-space: nowrap;
   }
 
-  .product-btn:hover {
+  .product-card:hover .product-btn {
     background: #a96f6f;
   }
 </style>

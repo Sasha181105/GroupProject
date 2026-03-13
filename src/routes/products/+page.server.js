@@ -2,6 +2,7 @@ export async function load() {
   const products = [
     {
       id: 1,
+      slug: "hydrating-shampoo",
       name: "Hydrating Shampoo",
       category: "Shampoo",
       price: 24,
@@ -10,6 +11,7 @@ export async function load() {
     },
     {
       id: 2,
+      slug: "repair-conditioner",
       name: "Repair Conditioner",
       category: "Conditioner",
       price: 26,
@@ -18,6 +20,7 @@ export async function load() {
     },
     {
       id: 3,
+      slug: "hair-repair-mask",
       name: "Hair Repair Mask",
       category: "Hair Masks",
       price: 32,
@@ -26,6 +29,7 @@ export async function load() {
     },
     {
       id: 4,
+      slug: "argan-hair-oil",
       name: "Argan Hair Oil",
       category: "Hair Oils",
       price: 29,
@@ -34,6 +38,7 @@ export async function load() {
     },
     {
       id: 5,
+      slug: "texture-spray",
       name: "Texture Spray",
       category: "Styling Products",
       price: 22,
@@ -42,11 +47,12 @@ export async function load() {
     },
     {
       id: 6,
-      name: "Hair Care Serum",
+      slug: "nail-care-serum",
+      name: "Nail Care Serum",
       category: "Treatments",
       price: 18,
       image: "/images/products/styling-1.jpg",
-      description: "Professional serum for hair care."
+      description: "Professional serum for nail and cuticle care."
     }
   ];
 
