@@ -58,3 +58,17 @@ export const appointments = sqliteTable("appointments", {
   time: text("time").notNull(),
   status: text("status").notNull().default("pending")
 });
+
+// CART ITEMS
+export const cartItems = sqliteTable("cart_items", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  userId: integer("user_id").notNull(),
+  productId: integer("product_id").notNull(),
+  slug: text("slug").notNull(),
+  name: text("name").notNull(),
+  category: text("category").notNull(),
+  price: integer("price").notNull(),
+  image: text("image").notNull().default(""),
+  quantity: integer("quantity").notNull().default(1),
+  createdAt: integer("created_at").notNull()
+});

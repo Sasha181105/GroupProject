@@ -1,5 +1,22 @@
 <script>
+  import { basket } from "$lib/stores/basket";
+  import { goto } from "$app/navigation";
+  import { page } from "$app/stores";
+
   export let data;
+
+  async function addToCart() {
+    if (!$page.data.user) {
+      await goto("/auth/login");
+      return;
+    }
+
+    if ($page.data.user.role === "admin") {
+      return;
+    }
+
+    await basket.add(data.product);
+  }
 </script>
 
 <div class="product-details-page">
@@ -24,10 +41,12 @@
 
         <p class="product-details-text">{data.product.details}</p>
 
-        <div class="d-flex gap-3 flex-wrap mt-4">
-          <button class="product-action-btn" type="button">
-            Add to bag
-          </button>
+        <div class="product-actions">
+          {#if $page.data.user?.role !== "admin"}
+            <button class="product-action-btn" type="button" on:click={addToCart}>
+              Add to cart
+            </button>
+          {/if}
 
           <a class="product-secondary-btn" href="/products">
             Back to products
@@ -96,6 +115,13 @@
     font-size: 1rem;
   }
 
+  .product-actions {
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-top: 1.75rem;
+  }
+
   .product-action-btn {
     border: none;
     background: #b98080;
@@ -121,5 +147,9 @@
     padding: 0.9rem 1.5rem;
     font-weight: 600;
     background: white;
+  }
+
+  .product-secondary-btn:hover {
+    background: #f7eeee;
   }
 </style>

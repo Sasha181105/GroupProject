@@ -2,6 +2,8 @@
   import "bootstrap/dist/css/bootstrap.min.css";
   import "../app.css";
   import { goto } from "$app/navigation";
+  import { basket } from "$lib/stores/basket";
+  import { browser } from "$app/environment";
 
   export let data;
 
@@ -21,6 +23,18 @@
     const b = parts[1]?.[0] ?? "";
     return (a + b).toUpperCase();
   };
+
+  $: if (browser) {
+    if (data.user && data.user.role !== "admin") {
+      basket.setItems(data.cartItems ?? []);
+    } else {
+      basket.reset();
+    }
+  }
+
+  $: cartCount = browser
+    ? $basket.reduce((sum, item) => sum + item.quantity, 0)
+    : (data.cartItems ?? []).reduce((sum, item) => sum + item.quantity, 0);
 </script>
 
 <nav class="navbar navbar-expand-lg navbar-salon">
@@ -44,7 +58,6 @@
 
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mt-3 mt-lg-0">
-
         {#if data.user?.role === "admin"}
           <li class="nav-item">
             <a class="nav-link nav-pill" href="/" on:click|preventDefault={() => goto("/")}>Home</a>
@@ -68,6 +81,24 @@
           {/each}
         {/if}
 
+        {#if data.user && data.user.role !== "admin"}
+          <li class="nav-item ms-lg-2">
+            <a
+              class="cart-link"
+              href="/cart"
+              on:click|preventDefault={() => goto("/cart")}
+              aria-label="Shopping cart"
+            >
+              <span class="cart-icon">🛍</span>
+              <span class="cart-text">Cart</span>
+
+              {#if cartCount > 0}
+                <span class="cart-badge">{cartCount}</span>
+              {/if}
+            </a>
+          </li>
+        {/if}
+
         <li class="nav-item ms-lg-2">
           {#if data.user}
             <div class="user-chip">
@@ -85,7 +116,6 @@
             </div>
           {/if}
         </li>
-
       </ul>
     </div>
   </div>
@@ -99,8 +129,6 @@
 
 <footer class="footer-salon">
   <div class="container">
-
-    <!-- Top row: brand left, nav center, group project right -->
     <div class="footer-top">
       <div class="footer-brand">
         <span class="footer-brand-mark"></span>
@@ -120,18 +148,15 @@
 
     <hr class="footer-divider" />
 
-    <!-- Bottom row: copyright left, payment icons right -->
     <div class="footer-bottom">
       <span class="footer-copy">© {new Date().getFullYear()} SalonBookingSystem. All rights reserved.</span>
 
       <div class="payment-icons">
-        <!-- Visa -->
         <svg class="pay-icon" viewBox="0 0 50 16" fill="none" xmlns="http://www.w3.org/2000/svg">
           <rect width="50" height="16" rx="3" fill="#1A1F71"/>
           <text x="5" y="12" font-family="Arial" font-size="9" font-weight="bold" fill="white">VISA</text>
         </svg>
 
-        <!-- Mastercard -->
         <svg class="pay-icon" viewBox="0 0 50 32" xmlns="http://www.w3.org/2000/svg">
           <rect width="50" height="32" rx="4" fill="#252525"/>
           <circle cx="19" cy="16" r="10" fill="#EB001B"/>
@@ -139,7 +164,6 @@
           <path d="M25 8.3a10 10 0 0 1 0 15.4A10 10 0 0 1 25 8.3z" fill="#FF5F00"/>
         </svg>
 
-        <!-- Apple Pay -->
         <svg class="pay-icon" viewBox="0 0 50 22" xmlns="http://www.w3.org/2000/svg">
           <rect width="50" height="22" rx="3" fill="#000"/>
           <text x="6" y="15" font-family="Arial" font-size="7" fill="white"></text>
@@ -147,7 +171,6 @@
           <text x="3" y="10" font-family="Arial" font-size="6" fill="white"> Apple</text>
         </svg>
 
-        <!-- Google Pay -->
         <svg class="pay-icon" viewBox="0 0 55 22" xmlns="http://www.w3.org/2000/svg">
           <rect width="55" height="22" rx="3" fill="#fff" stroke="#ddd" stroke-width="1"/>
           <text x="5" y="15" font-family="Arial" font-size="8" font-weight="bold">
@@ -157,11 +180,53 @@
         </svg>
       </div>
     </div>
-
   </div>
 </footer>
 
 <style>
+  .cart-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: #5f4545;
+    background: #f8eeee;
+    border: 1px solid #ead8d8;
+    border-radius: 999px;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .cart-link:hover {
+    background: #f2e3e3;
+    color: #4f3939;
+  }
+
+  .cart-icon {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .cart-text {
+    font-size: 0.95rem;
+  }
+
+  .cart-badge {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: #b98080;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .footer-salon {
     background: #1a1a1a;
     color: #aaa;

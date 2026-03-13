@@ -1,4 +1,8 @@
 <script>
+  import { basket } from "$lib/stores/basket";
+  import { goto } from "$app/navigation";
+  import { page } from "$app/stores";
+
   export let data;
 
   let selectedCategory = "All";
@@ -7,6 +11,19 @@
     selectedCategory === "All"
       ? data.products
       : data.products.filter((p) => p.category === selectedCategory);
+
+  async function addToCart(product) {
+    if (!$page.data.user) {
+      await goto("/auth/login");
+      return;
+    }
+
+    if ($page.data.user.role === "admin") {
+      return;
+    }
+
+    await basket.add(product);
+  }
 </script>
 
 <div class="products-page">
@@ -35,8 +52,8 @@
   <div class="row g-4">
     {#each filteredProducts as product}
       <div class="col-12 col-md-6 col-lg-4">
-        <a class="product-link" href={`/products/${product.slug}`}>
-          <div class="product-card">
+        <div class="product-card">
+          <a class="product-link" href={`/products/${product.slug}`}>
             <div class="product-image-wrap">
               <img class="product-img" src={product.image} alt={product.name} />
             </div>
@@ -45,16 +62,29 @@
               <div class="product-category">{product.category}</div>
               <h2 class="product-name">{product.name}</h2>
               <p class="product-description">{product.description}</p>
+            </div>
+          </a>
 
-              <div class="product-footer">
-                <div class="product-price">${product.price}</div>
-                <span class="product-btn">
-                  View product
-                </span>
-              </div>
+          <div class="product-bottom">
+            <div class="product-price">${product.price}</div>
+
+            <div class="product-actions">
+              {#if $page.data.user?.role !== "admin"}
+                <button
+                  type="button"
+                  class="product-btn add-btn"
+                  on:click={() => addToCart(product)}
+                >
+                  Add to cart
+                </button>
+              {/if}
+
+              <a class="product-btn view-btn" href={`/products/${product.slug}`}>
+                View product
+              </a>
             </div>
           </div>
-        </a>
+        </div>
       </div>
     {/each}
   </div>
@@ -109,12 +139,6 @@
     border-color: #b98080;
   }
 
-  .product-link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-  }
-
   .product-card {
     background: #fff;
     border-radius: 1.25rem;
@@ -122,11 +146,20 @@
     box-shadow: 0 6px 22px rgba(38, 24, 24, 0.08);
     height: 100%;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
   }
 
   .product-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 30px rgba(38, 24, 24, 0.12);
+  }
+
+  .product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    flex: 1;
   }
 
   .product-image-wrap {
@@ -145,7 +178,7 @@
   }
 
   .product-body {
-    padding: 1.25rem;
+    padding: 1.25rem 1.25rem 0.75rem;
   }
 
   .product-category {
@@ -166,14 +199,16 @@
     color: #6f6161;
     line-height: 1.5;
     min-height: 48px;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
   }
 
-  .product-footer {
+  .product-bottom {
+    padding: 0 1.25rem 1.25rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    margin-top: auto;
   }
 
   .product-price {
@@ -182,18 +217,58 @@
     color: #201919;
   }
 
+  .product-actions {
+    display: flex;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
   .product-btn {
     border: none;
-    background: #b98080;
-    color: white;
     border-radius: 999px;
     padding: 0.75rem 1.2rem;
     font-weight: 600;
-    transition: background 0.2s ease;
+    transition: all 0.2s ease;
     white-space: nowrap;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .product-card:hover .product-btn {
+  .add-btn {
+    background: #b98080;
+    color: white;
+    cursor: pointer;
+  }
+
+  .add-btn:hover {
     background: #a96f6f;
+  }
+
+  .view-btn {
+    background: #f7eeee;
+    color: #7c5e5e;
+  }
+
+  .view-btn:hover {
+    background: #efdfdf;
+    color: #6f5555;
+  }
+
+  @media (max-width: 768px) {
+    .product-bottom {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .product-actions {
+      justify-content: stretch;
+    }
+
+    .product-btn {
+      width: 100%;
+    }
   }
 </style>
